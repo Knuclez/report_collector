@@ -7,4 +7,4 @@ Script that collects sell reports from multiple .xsl files and normalizes/format
 
 
 #### To Continue:
-- Post on an Excel
+- Correct point 1 of segment 3, file layer Exceptions

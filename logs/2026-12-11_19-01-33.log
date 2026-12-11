@@ -1,0 +1,51 @@
+19:01:33 | INFO     | main               | File: LEEME.md found in folder and skipped
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: Ventas Febrero 2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {194} in {Ventas Febrero 2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {195} in {Ventas Febrero 2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_abril_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {210} in {ventas_abril_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {211} in {ventas_abril_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_agosto_2025.xlsx
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: VENTAS_DICIEMBRE_2025_v2.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {159} in {VENTAS_DICIEMBRE_2025_v2.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {160} in {VENTAS_DICIEMBRE_2025_v2.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_enero_2025.xlsx
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_julio_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {211} in {ventas_julio_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {212} in {ventas_julio_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_junio_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {214} in {ventas_junio_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {215} in {ventas_junio_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_marzo_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {231} in {ventas_marzo_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {232} in {ventas_marzo_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_mayo_2025_FINAL.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {158} in {ventas_mayo_2025_FINAL.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {159} in {ventas_mayo_2025_FINAL.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_noviembre_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {167} in {ventas_noviembre_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {168} in {ventas_noviembre_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_octubre_2025.xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {177} in {ventas_octubre_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {214} in {ventas_octubre_2025.xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {215} in {ventas_octubre_2025.xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Working on file: ventas_sep_2025 (corregido).xlsx
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {192} in {ventas_sep_2025 (corregido).xlsx}; Empty cells
+19:01:33 | INFO     | process_xsl_sales  | Skipped row {193} in {ventas_sep_2025 (corregido).xlsx}; Empty cells
+19:01:33 | INFO     | main               | ============================================================
+19:01:33 | INFO     | main               | Amount of succesfully read files: {12}
+19:01:33 | INFO     | main               | Amount of failed files: {0}
+19:01:33 | INFO     | main               | Total sales collected: 2296
+19:01:34 | INFO     | main               | Output saved to C:\Users\maria\Desktop\reports\normalized_data\2026-12-11_19-01-33.xlsx

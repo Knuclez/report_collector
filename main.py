@@ -2,6 +2,7 @@ from dataclasses import dataclass, astuple, fields
 from pathlib import Path
 from openpyxl import load_workbook, Workbook
 import parsing_functions as pf
+import error_classes as ec
 import logging
 import datetime
 import sys
@@ -37,10 +38,6 @@ class Sale:
     region : str
 
 
-class EnvironmentCheckError(Exception):
-    """El entorno local no permite ejecutar el proceso."""
-
-
 logger = logging.getLogger(__name__)
 data_folder = Path("C:/Users/maria/Desktop/reports/crude_data")
 output_folder = Path("C:/Users/maria/Desktop/reports/normalized_data")
@@ -61,14 +58,14 @@ def main():
 
     try:
         check_local_enviroment()
-    except EnvironmentCheckError as e:
+    except ec.EnvironmentCheckError as e:
         logger.critical("%s", e)
         print(f"ERROR: {e}")
         sys.exit(1)
 
     all_sales: list[Sale] = []
-    #sls_proccesed_amt : int = 0
-    #actual_sales_amt :int = 0
+    failed_files: list[str] = []
+    n_succesfull_files = 0
     for file in sorted(data_folder.iterdir()):
         if file.is_dir():
             logger.info("Dir skipped on file procesing: %s", file.name)
@@ -80,14 +77,29 @@ def main():
             logger.info("=" * 60)
             logger.info("Working on file: %s", file.name)
 
-            sls_proccesed_amt = process_xsl_sales(file, all_sales)
-            #print(all_sales[actual_sales_amt])
-            #actual_sales_amt += sls_proccesed_amt 
+            wb : Workbook
+            wb = load_workbook(file, data_only=True)
+            wb.name = file.name
+            try:
+                file_sales = process_xsl_sales(wb)
+            except Exception as e:
+                logger.error("Error {%s} while procesing file: {%s}", e, file.name)
+                failed_files.append(file.name)
+                continue
+
+            finally:
+                wb.close()
+                n_succesfull_files += 1
+
+            for sale in file_sales:
+                all_sales.append(sale)
 
         else:
             logger.info("File: %s found in folder and skipped", file.name)
 
     logger.info("=" * 60)
+    logger.info("Amount of succesfully read files: {%d}", n_succesfull_files)
+    logger.info("Amount of failed files: {%d}", len(failed_files))
     logger.info("Total sales collected: %d", len(all_sales))
 
     try:
@@ -110,10 +122,10 @@ def check_local_enviroment():
     """Verifica que las carpetas de entrada y salida sean usables.
     Lanza EnvironmentCheckError si algo impide ejecutar el proceso."""
     if not data_folder.exists():
-        raise EnvironmentCheckError(f"Input data folder doesn't exist: {data_folder}")
+        raise ec.EnvironmentCheckError(f"Input data folder doesn't exist: {data_folder}")
 
     if not data_folder.is_dir():
-        raise EnvironmentCheckError(f"Input data folder is not a valid dir: {data_folder}")
+        raise ec.EnvironmentCheckError(f"Input data folder is not a valid dir: {data_folder}")
 
     if not output_folder.is_dir():
         logger.info("Creating output folder: %s", output_folder)
@@ -122,23 +134,22 @@ def check_local_enviroment():
         # Si la ruta existe pero es un archivo, lanza FileExistsError (un OSError).
         output_folder.mkdir(parents=True, exist_ok=True)
     except OSError as e:
-        raise EnvironmentCheckError(f"Can't create output folder {output_folder}: {e}") from e
+        raise ec.EnvironmentCheckError(f"Can't create output folder {output_folder}: {e}") from e
 
 
-def process_xsl_sales(xsl_file : Path, sales: list[Sale]) -> int:
+def process_xsl_sales(wb : Workbook) -> list[Sale]:
+    buffer_sales_list : list[Sale] = []
     sales_proccesed_amt : int = 0
-    wb = load_workbook(xsl_file, data_only=True)
 
     if len(wb.sheetnames) > 1:
-        logger.debug("Multiple sheets in %s, using active sheet", xsl_file.name)
+        logger.debug("Multiple sheets in %s, using active sheet", wb.name)
 
     ws = wb.active
 
     header_row, col_map = find_header(ws)
     if col_map is None:
-        logger.error("No valid header found in %s", xsl_file.name)
-        wb.close()
-        return 0
+        logger.error("No valid header found in %s", wb.name)
+        raise ValueError
 
     for row_num, row in enumerate(ws.iter_rows(min_row=header_row + 1, values_only=True), start=header_row + 1):
         empty_cells:int = 0
@@ -147,19 +158,18 @@ def process_xsl_sales(xsl_file : Path, sales: list[Sale]) -> int:
                 empty_cells += 1
 
         if empty_cells >= 3:
-            logger.info("Row %d in %s skipped: empty cells", row_num, xsl_file.name)
+            logger.info("Skipped row {%d} in {%s}; Empty cells", row_num, wb.name)
             continue  # fila vacía
 
         data = {field: row[idx] for field, idx in col_map.items()}
         try:
 
-            sales.append(Sale(**normalize_row(data)))
+            buffer_sales_list.append(Sale(**normalize_row(data)))
             sales_proccesed_amt += 1
         except ValueError as e:
-            logger.error("Invalid row %d in %s: %s", row_num, xsl_file.name, e)
+            logger.error("Invalid row {%d} in {%s}; {%s}", row_num, wb.name, e)
 
-    wb.close()
-    return sales_proccesed_amt
+    return buffer_sales_list 
 
 
 def create_output_xsl(sales : list[Sale], launchtime : str) -> Path:
