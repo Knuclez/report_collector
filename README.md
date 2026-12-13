@@ -1,10 +1,9 @@
 # Report collector
 Script that collects sell reports from multiple .xsl files and normalizes/format the data to serve it in only one file.
 
-### Field normalized standards:
-- Id:
-- Date:
-
+### Expectations for file crashing
+The sales cantained in the file won't be part of the final output
 
 #### To Continue:
-- Correct point 1 of segment 3, file layer Exceptions
+- Correct Optional Values(1.4)
+When an entire column is not included, the entire 

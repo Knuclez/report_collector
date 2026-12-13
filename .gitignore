@@ -1,1 +1,17 @@
 recomendaciones/
+
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Logs y salidas del script
+logs/
+
+# Excel: nunca subir datos reales (incluye temporales ~$ y .~lock)
+*.xlsx
+*.xls
+~$*
+.~lock*

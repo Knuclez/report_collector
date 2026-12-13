@@ -1,9 +1,34 @@
 [project]
 name = "report-collector"
 version = "0.1.0"
-description = "Add your description here"
+description = "Recolecta reportes de ventas en Excel (.xlsx) y los normaliza en un único archivo de salida."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = [
     "openpyxl>=3.1.5",
 ]
+
+[project.scripts]
+report-collector = "report_collector.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "types-openpyxl>=3.1.5.20261204",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "basic"

@@ -50,15 +50,15 @@ def parse_discount(v) -> float:
 
 
 PARSERS = {
-    "order_id":   parse_text,
-    "date":       parse_date,
-    "customer":   parse_name,
-    "product":    parse_product,
-    "category":   parse_text,
-    "quantity":   parse_quantity,
+    "order_id": parse_text,
+    "date": parse_date,
+    "customer": parse_name,
+    "product": parse_product,
+    "category": parse_text,
+    "quantity": parse_quantity,
     "unit_price": parse_number,
-    "discount":   parse_discount,
-    "total":      parse_number,
-    "seller":     parse_name,
-    "region":     parse_name,
+    "discount": parse_discount,
+    "total": parse_number,
+    "seller": parse_name,
+    "region": parse_name,
 }
