@@ -1,4 +1,4 @@
-"""Lectura de los Excel de ventas de origen."""
+"""Reading of the source sales Excel files."""
 
 import logging
 import zipfile
@@ -19,8 +19,8 @@ logger = logging.getLogger(__name__)
 
 
 def collect_sales(data_folder: Path) -> tuple[list[Sale], list[str]]:
-    """Lee todos los archivos de ventas de data_folder.
-    Devuelve (ventas, nombres de archivos que fallaron)."""
+    """Read every sales file in data_folder.
+    Return (sales, names of the files that failed)."""
     all_sales: list[Sale] = []
     failed_files: list[str] = []
     n_successful_files = 0
@@ -98,8 +98,8 @@ def read_workbook(wb: Workbook, source_name: str) -> list[Sale]:
             logger.info("Skipped row {%d} in {%s}; Empty cells", row_num, source_name)
             continue
 
-        # Todos los campos, no solo los encontrados: los opcionales sin columna
-        # quedan vacíos y normalize_field los convierte en None.
+        # Every field, not only the ones found: optional fields without a column
+        # stay empty and normalize_field turns them into None.
         data = {field: cell_value(row, col_map.get(field)) for field in HEADER_ALIASES}
         try:
             sales.append(Sale(**normalize_row(data)))
@@ -126,7 +126,7 @@ def is_empty(v: Any) -> bool:
 
 
 def cell_value(row: tuple[Any, ...], idx: int | None) -> Any:
-    """Valor de la columna idx en la fila, o None si la columna no existe."""
+    """Value of column idx in the row, or None if the column does not exist."""
     if idx is None or idx >= len(row):
         return None
     return row[idx]

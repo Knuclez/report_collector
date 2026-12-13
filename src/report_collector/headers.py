@@ -1,12 +1,12 @@
-"""Reconocimiento de la fila de encabezado de una hoja de ventas."""
+"""Detection of the header row in a sales sheet."""
 
 import re
 import unicodedata
 
 from openpyxl.worksheet.worksheet import Worksheet
 
-# Los alias se comparan después de normalize_header: minúsculas, sin acentos
-# ni símbolos.
+# Aliases are compared after normalize_header: lowercase, no accents
+# or symbols. They are in Spanish because the source spreadsheets are.
 HEADER_ALIASES: dict[str, set[str]] = {
     "order_id": {"n pedido", "id pedido", "pedido"},
     "date": {"fecha", "fecha venta"},
@@ -34,9 +34,9 @@ def normalize_header(value: object) -> str:
 def find_header(
     ws: Worksheet, max_scan: int = 15
 ) -> tuple[int, dict[str, int]] | tuple[None, None]:
-    """Busca en las primeras filas la que tenga todos los encabezados obligatorios.
-    Las columnas opcionales que existan también se mapean, pero pueden faltar.
-    Devuelve (nro_de_fila, {campo: indice_columna}) o (None, None)."""
+    """Search the first rows for one that has all the required headers.
+    Optional columns that exist are mapped too, but they may be missing.
+    Return (row_number, {field: column_index}) or (None, None)."""
     for row_num, row in enumerate(ws.iter_rows(max_row=max_scan, values_only=True), start=1):
         col_map: dict[str, int] = {}
         for idx, cell in enumerate(row):

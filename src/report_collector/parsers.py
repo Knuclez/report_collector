@@ -17,7 +17,7 @@ def parse_product(v) -> str:
 
 
 def parse_date(v) -> date:
-    """datetime, 'dd/mm/yyyy' o 'yyyy-mm-dd' -> date."""
+    """datetime, 'dd/mm/yyyy' or 'yyyy-mm-dd' -> date."""
     if isinstance(v, datetime):
         return v.date()
     if isinstance(v, date):
@@ -28,22 +28,22 @@ def parse_date(v) -> date:
 
 
 def parse_number(v) -> float:
-    """4.33, 6 o '$ 1,39' -> float."""
+    """4.33, 6 or '$ 1,39' -> float."""
     if isinstance(v, (int, float)):
         return float(v)
     return float(str(v).replace("$", "").replace(",", ".").strip())
 
 
 def parse_quantity(v) -> int:
-    """21 o '18' -> int. Rechaza decimales como 2.5."""
+    """21 or '18' -> int. Rejects decimals such as 2.5."""
     number = parse_number(v)
     if not number.is_integer():
-        raise ValueError(f"cantidad no entera: {v!r}")
+        raise ValueError(f"non-integer quantity: {v!r}")
     return int(number)
 
 
 def parse_discount(v) -> float:
-    """0.15, 0 o '15%' -> 0.15."""
+    """0.15, 0 or '15%' -> 0.15."""
     if isinstance(v, str) and "%" in v:
         return parse_number(v.replace("%", "")) / 100
     return parse_number(v)

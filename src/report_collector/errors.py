@@ -1,6 +1,6 @@
 class EnvironmentCheckError(Exception):
-    """El entorno local no permite ejecutar el proceso."""
+    """The local environment does not allow the process to run."""
 
 
 class NoValidHeaderError(Exception):
-    """El workbook no tiene ninguna fila de encabezado válida."""
+    """The workbook has no valid header row."""

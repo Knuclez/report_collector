@@ -1,4 +1,4 @@
-"""Punto de entrada: configura el logging, valida el entorno y coordina."""
+"""Entry point: sets up logging, checks the environment and coordinates the run."""
 
 import datetime
 import logging
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    # fecha y hora de inicio, sin microsegundos; la comparten el log y la salida
+    # start date and time, without microseconds; shared by the log and the output
     launchtime = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     setup_logging(LOG_DIR, launchtime)
 
@@ -36,8 +36,8 @@ def main() -> None:
 
 
 def run(data_folder: Path, output_folder: Path, launchtime: str) -> Path:
-    """Procesa data_folder y guarda la salida en output_folder.
-    Devuelve la ruta del Excel generado."""
+    """Process data_folder and save the output to output_folder.
+    Return the path of the generated Excel file."""
     check_environment(data_folder, output_folder)
     sales, failed_files = collect_sales(data_folder)
     if failed_files:
@@ -64,8 +64,8 @@ def fail(msg: str) -> NoReturn:
 
 
 def check_environment(data_folder: Path, output_folder: Path) -> None:
-    """Verifica que las carpetas de entrada y salida sean usables.
-    Lanza EnvironmentCheckError si algo impide ejecutar el proceso."""
+    """Check that the input and output folders are usable.
+    Raise EnvironmentCheckError if anything prevents the process from running."""
     if not data_folder.exists():
         raise EnvironmentCheckError(f"Input data folder doesn't exist: {data_folder}")
 
@@ -75,8 +75,8 @@ def check_environment(data_folder: Path, output_folder: Path) -> None:
     if not output_folder.is_dir():
         logger.info("Creating output folder: %s", output_folder)
     try:
-        # parents: crea carpetas intermedias; exist_ok: no falla si ya existe.
-        # Si la ruta existe pero es un archivo, lanza FileExistsError (un OSError).
+        # parents: creates intermediate folders; exist_ok: no error if it already exists.
+        # If the path exists but is a file, raises FileExistsError (an OSError).
         output_folder.mkdir(parents=True, exist_ok=True)
     except OSError as e:
         raise EnvironmentCheckError(f"Can't create output folder {output_folder}: {e}") from e

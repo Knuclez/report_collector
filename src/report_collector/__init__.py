@@ -1,1 +1,1 @@
-"""Recolecta reportes de ventas en Excel y los normaliza en un único archivo."""
+"""Collects Excel sales reports and normalizes them into a single file."""

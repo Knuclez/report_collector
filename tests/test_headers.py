@@ -40,7 +40,7 @@ def test_normalize_header(value, expected):
     assert normalize_header(value) == expected
 
 
-@pytest.mark.xfail(reason="Sección 1, paso 7: 'Nº' se convierte en 'no'", strict=True)
+@pytest.mark.xfail(reason="Section 1, step 7: 'Nº' becomes 'no'", strict=True)
 def test_normalize_header_ordinal_indicator():
     assert normalize_header("Nº Pedido") == "n pedido"
 
@@ -55,7 +55,7 @@ def test_find_header_first_row():
 
 
 def test_find_header_below_title():
-    ws = make_sheet(["Reporte de ventas"], [], FULL_HEADER)
+    ws = make_sheet(["Sales report"], [], FULL_HEADER)
     row_num, _ = find_header(ws)
     assert row_num == 3
 
@@ -75,11 +75,11 @@ def test_find_header_with_only_required_columns():
 
 
 def test_find_header_missing_required_column():
-    ws = make_sheet(["Pedido", "Fecha", "Producto", "Cant", "Precio"])  # sin descuento
+    ws = make_sheet(["Pedido", "Fecha", "Producto", "Cant", "Precio"])  # no discount
     assert find_header(ws) == (None, None)
 
 
 def test_find_header_beyond_scan_limit():
-    ws = make_sheet(*([["relleno"]] * 15), FULL_HEADER)
+    ws = make_sheet(*([["filler"]] * 15), FULL_HEADER)
     assert find_header(ws) == (None, None)
     assert find_header(ws, max_scan=16)[0] == 16

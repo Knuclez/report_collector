@@ -1,4 +1,4 @@
-"""Escritura del Excel de salida con las ventas normalizadas."""
+"""Writing of the output Excel file with the normalized sales."""
 
 from dataclasses import astuple, fields
 from pathlib import Path
@@ -9,7 +9,7 @@ from report_collector.models import Sale
 
 
 def write_output(sales: list[Sale], output_folder: Path, launchtime: str) -> Path:
-    """Guarda las ventas en output_folder/<launchtime>.xlsx y devuelve la ruta."""
+    """Save the sales to output_folder/<launchtime>.xlsx and return the path."""
     wb = Workbook()
     ws = wb.worksheets[0]
     ws.title = "Normalized sales"

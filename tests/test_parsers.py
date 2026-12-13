@@ -46,7 +46,7 @@ def test_parse_date(value, expected):
     assert parsers.parse_date(value) == expected
 
 
-@pytest.mark.parametrize("value", ["15-01-2026", "31/02/2026", "ayer"])
+@pytest.mark.parametrize("value", ["15-01-2026", "31/02/2026", "yesterday"])
 def test_parse_date_invalid(value):
     with pytest.raises(ValueError):
         parsers.parse_date(value)
@@ -79,7 +79,7 @@ def test_parse_quantity(value, expected):
 
 @pytest.mark.parametrize("value", [2.5, "2,5"])
 def test_parse_quantity_rejects_decimals(value):
-    with pytest.raises(ValueError, match="cantidad no entera"):
+    with pytest.raises(ValueError, match="non-integer quantity"):
         parsers.parse_quantity(value)
 
 
