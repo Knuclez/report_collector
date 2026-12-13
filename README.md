@@ -1,6 +1,8 @@
 # Report collector
 Script that collects sell reports from multiple .xsl files and normalizes/format the data to serve it in only one file.
 
+To run use: uv run report-collector
+
 ### Expectations for file crashing
 The sales cantained in the file won't be part of the final output
 
